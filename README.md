@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+## 🔗 Git Convention
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### 📌 Git Flow
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```
+  develop ← 작업 브랜치
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- `main branch` : 배포 브랜치
+- `develop branch` : 개발 브랜치, feature 브랜치가 merge됨
+- `feature / chore / refactor branch` : 개발 브랜치
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+  <br/>
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+### ✨ Flow
+
+- 이슈 생성
+- 이슈 번호에 맞게 `develop` 브랜치에서 새로운 브랜치 생성
+- 작업 완료 후 커밋 컨벤션에 맞게 커밋
+- PR 생성
+- 코드 리뷰 후 `develop` 브랜치로 병합
+  - 최소 1명 승인 후 `develop` 브랜치로 머지
+
+  <br/>
+
+### 🌿 Branch Naming Convention
+
+- **구조**: `브랜치종류/#이슈번호-기능설명`
+- **구분자**: 하이픈(`-`) 사용
+
+| Prefix     | 설명               |
+| ---------- | ------------------ |
+| `init`     | 초기 프로젝트 세팅 |
+| `feat`     | 새로운 기능 추가   |
+| `fix`      | 버그 수정          |
+| `docs`     | 문서 변경          |
+| `style`    | UI 수정            |
+| `refactor` | 코드 리팩토링      |
+| `test`     | 테스트 코드 관련   |
+| `chore`    | 설정 파일 변경     |
+| `hotfix`   | 긴급한 버그 수정   |
+| `deploy`   | 배포 관련 작업     |
+
+  <br/>
+
+### 🔥 Commit Message Convention
+
+- **구조**: `prefix: 상세설명 (#이슈번호)`
+- **예시**
+  - `init: 프로젝트 초기 세팅 (#1)`
+  - `feat: 로그인 페이지 개발 (#2)`
+
+| Prefix     | 설명               |
+| ---------- | ------------------ |
+| `init`     | 초기 프로젝트 세팅 |
+| `feat`     | 새로운 기능 추가   |
+| `fix`      | 버그 수정          |
+| `docs`     | 문서 변경          |
+| `style`    | UI 수정            |
+| `refactor` | 코드 리팩토링      |
+| `test`     | 테스트 코드 관련   |
+| `chore`    | 설정 파일 변경     |
+| `hotfix`   | 긴급한 버그 수정   |
+| `deploy`   | 배포 관련 작업     |
+
+  <br/>
+
+<div>
