@@ -1,111 +1,133 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@font-face {
+  font-family: 'SUIT Variable';
+  src: url('./assets/fonts/SUIT-Variable-woff2/SUIT-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/*
+예시 사용
+<h1 className="font-sans text-head-1 text-brand">Liaison</h1>
+*/
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+@theme {
+  /* 기본 글꼴 */
+  --font-sans: 'SUIT Variable', system-ui, sans-serif;
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+  /* 메인 오렌지 */
+  --color-orange-1: #fff1db;
+  --color-orange-2: #ffc466;
+  --color-orange-3: #ffb033;
+  --color-orange-4: #ff9d00;
+  --color-orange-5: #cc7d00;
+  --color-orange-6: #995e00;
+  --color-orange-7: #663e00;
 
-body {
-  margin: 0;
-}
+  /* 서브 색상 */
+  --color-sub-1: #f8fee2;
+  --color-sub-2: #ebfba9;
+  --color-sub-3: #e4f98d;
+  --color-sub-4: #ddf870;
+  --color-sub-5: #b1c65a;
+  --color-sub-6: #859543;
+  --color-sub-7: #58632d;
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+  /* 중립 색상 */
+  --color-neutral-1: #f8fafc;
+  --color-neutral-2: #f1f5f9;
+  --color-neutral-3: #e2e8f0;
+  --color-neutral-4: #cbd5e1;
+  --color-neutral-5: #94a3b8;
+  --color-neutral-6: #64748b;
+  --color-neutral-7: #64748b;
+  --color-neutral-8: #475569;
+  --color-neutral-9: #334155;
+  --color-neutral-10: #1e293b;
+  --color-neutral-11: #090d13;
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
+  /* 상태 색상: 성공, 주의, 정보, 경고 */
+  --color-success-1: #dcfce7;
+  --color-success-2: #22c55e;
+  --color-success-3: #166534;
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+  --color-caution-1: #fffbe6;
+  --color-caution-2: #ffb800;
+  --color-caution-3: #92400e;
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  --color-info-1: #e0f2fe;
+  --color-info-2: #0ea5e9;
+  --color-info-3: #075985;
+
+  --color-warning-1: #ffebee;
+  --color-warning-2: #ff4d4f;
+  --color-warning-3: #991b1b;
+
+  /* UI 색상: 브랜드, 배경, 테두리 */
+  --color-brand: var(--color-orange-4);
+  --color-brand-sub: var(--color-sub-4);
+  --color-background: #f9f9f5;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #fafbff;
+  --color-line: var(--color-neutral-4);
+
+  /* 제목 (Head) */
+  --text-head-1: 40px;
+  --text-head-1--line-height: 1.7;
+  --text-head-1--font-weight: 700;
+  --text-head-1--letter-spacing: -0.02em;
+
+  --text-head-2: 32px;
+  --text-head-2--line-height: normal;
+  --text-head-2--font-weight: 700;
+  --text-head-2--letter-spacing: -0.01em;
+
+  --text-head-3: 24px;
+  --text-head-3--line-height: normal;
+  --text-head-3--font-weight: 600;
+  --text-head-3--letter-spacing: -0.01em;
+
+  /* 본문 (Body) */
+  --text-body-1: 18px;
+  --text-body-1--line-height: normal;
+  --text-body-1--font-weight: 700;
+  --text-body-1--letter-spacing: -0.01em;
+
+  --text-body-2: 18px;
+  --text-body-2--line-height: normal;
+  --text-body-2--font-weight: 400;
+  --text-body-2--letter-spacing: -0.01em;
+
+  --text-body-3: 16px;
+  --text-body-3--line-height: normal;
+  --text-body-3--font-weight: 600;
+  --text-body-3--letter-spacing: -0.01em;
+
+  --text-body-4: 16px;
+  --text-body-4--line-height: 25px;
+  --text-body-4--font-weight: 400;
+  --text-body-4--letter-spacing: -0.01em;
+
+  /* 캡션 (Caption) */
+  --text-caption-1: 14px;
+  --text-caption-1--line-height: normal;
+  --text-caption-1--font-weight: 700;
+  --text-caption-1--letter-spacing: -0.01em;
+
+  --text-caption-2: 14px;
+  --text-caption-2--line-height: normal;
+  --text-caption-2--font-weight: 400;
+  --text-caption-2--letter-spacing: -0.01em;
+
+  --text-caption-3: 12px;
+  --text-caption-3--line-height: 16px;
+  --text-caption-3--font-weight: 600;
+  --text-caption-3--letter-spacing: -0.01em;
+
+  --text-caption-4: 12px;
+  --text-caption-4--line-height: 16px;
+  --text-caption-4--font-weight: 400;
+  --text-caption-4--letter-spacing: -0.01em;
 }
